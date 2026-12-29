@@ -200,10 +200,141 @@
   margin-bottom: 0.5em;
 }
 
+/* ---------------- landing motion ---------------- */
+
+@keyframes rf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rf-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes rf-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes rf-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+/* Entrance: runs once when the page opens. */
+.rf-enter {
+  animation: rf-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rf-enter-scale {
+  animation: rf-fade-scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rf-float {
+  animation: rf-float 7s ease-in-out infinite;
+}
+
+.rf-glow {
+  animation: rf-glow 9s ease-in-out infinite;
+}
+
+.rf-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.rf-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.rf-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.rf-delay-4 {
+  animation-delay: 0.4s;
+}
+
+.rf-delay-5 {
+  animation-delay: 0.55s;
+}
+
+/* Scroll reveal: starts hidden, .rf-in is added when it scrolls into view. */
+.rf-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.rf-reveal.rf-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* If the browser cannot run the script, keep the content visible. */
+.rf-no-motion .rf-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-enter,
+  .rf-enter-scale,
+  .rf-float,
+  .rf-glow {
+    animation: none !important;
+  }
+
+  .rf-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* ---------------- print ---------------- */
 
 .rf-print-root {
   display: none;
+}
+
+@media print {
+  .rf-enter,
+  .rf-enter-scale,
+  .rf-float,
+  .rf-glow,
+  .rf-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media print {

@@ -12,6 +12,8 @@ import {
   WifiOff,
 } from "lucide-react";
 
+import { LandingMotion } from "@/components/LandingMotion";
+
 const FEATURES = [
   {
     icon: Layers,
@@ -55,6 +57,7 @@ const STEPS = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#fbfaf7]">
+      <LandingMotion />
       <header className="border-b border-slate-200 bg-white/80">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4">
           <Link href="/" className="flex items-center gap-2">
@@ -80,31 +83,31 @@ export default function LandingPage() {
       <main>
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[1.05fr,0.95fr] lg:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+            <span className="rf-enter inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
               <ShieldCheck className="h-3.5 w-3.5" /> Free · No sign-in · No AI · Works offline
             </span>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="rf-enter rf-delay-1 mt-5 text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">
               Your college project report, formatted and ready to print.
             </h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
+            <p className="rf-enter rf-delay-2 mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
               Fill one form. Report Factory lays out the cover page, certificate, declaration, index and all your
               chapters in a proper academic format. Then you download the Word file and the PDF.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="rf-enter rf-delay-3 mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/builder"
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-slate-900 px-6 text-base font-medium text-white hover:bg-slate-800"
+                className="group inline-flex h-12 items-center gap-2 rounded-lg bg-slate-900 px-6 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg"
               >
-                Build my report <ArrowRight className="h-4 w-4" />
+                Build my report <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/about"
-                className="inline-flex h-12 items-center rounded-lg border border-slate-300 bg-white px-5 text-base font-medium text-slate-800 hover:bg-slate-50"
+                className="inline-flex h-12 items-center rounded-lg border border-slate-300 bg-white px-5 text-base font-medium text-slate-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md"
               >
                 How it works
               </Link>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+            <ul className="rf-enter rf-delay-4 mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
               <li className="flex items-center gap-1.5">
                 <WifiOff className="h-4 w-4 text-slate-400" /> Your data stays in this browser
               </li>
@@ -115,8 +118,8 @@ export default function LandingPage() {
           </div>
 
           <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-amber-100 via-white to-sky-100 blur-xl" />
-            <div className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-[0_18px_50px_-12px_rgba(15,23,42,0.25)]">
+            <div className="rf-glow absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-amber-100 via-white to-sky-100 blur-xl" />
+            <div className="rf-enter-scale rf-delay-2 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-[0_18px_50px_-12px_rgba(15,23,42,0.25)] transition-transform duration-500 hover:-translate-y-1">
               <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
                 <span>Sample report · GTU format · A4</span>
                 <span>Cover page</span>
@@ -165,16 +168,23 @@ export default function LandingPage() {
 
         <section className="border-y border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-12">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-900">What it does</h2>
-            <p className="mt-2 max-w-2xl text-slate-600">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900" data-reveal>
+              What it does
+            </h2>
+            <p className="mt-2 max-w-2xl text-slate-600" data-reveal data-reveal-delay="80">
               It is a formatter, not a writer. You write the words. The app works out the layout.
             </p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map((feature) => {
+              {FEATURES.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <div key={feature.title} className="rounded-xl border border-slate-200 bg-white p-5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
+                  <div
+                    key={feature.title}
+                    data-reveal
+                    data-reveal-delay={String(index * 70)}
+                    className="rf-reveal group rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_14px_30px_-16px_rgba(15,23,42,0.4)]"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white transition-transform duration-300 group-hover:scale-110">
                       <Icon className="h-4 w-4" />
                     </span>
                     <h3 className="mt-3 text-base font-semibold text-slate-900">{feature.title}</h3>
@@ -187,7 +197,7 @@ export default function LandingPage() {
         </section>
 
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2">
-          <div>
+          <div data-reveal>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">Who it is for</h2>
             <p className="mt-2 text-slate-600">Made for final year diploma and degree students in India.</p>
             <ul className="mt-4 space-y-2 text-slate-700">
@@ -200,7 +210,7 @@ export default function LandingPage() {
               Format presets: GTU, Mumbai University, Pune University, VTU and a standard format.
             </p>
           </div>
-          <div>
+          <div data-reveal data-reveal-delay="120">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">How it works</h2>
             <ol className="mt-4 space-y-3">
               {STEPS.map((step, index) => (
@@ -223,9 +233,9 @@ export default function LandingPage() {
             </div>
             <Link
               href="/builder"
-              className="inline-flex h-12 items-center gap-2 rounded-lg bg-white px-6 text-base font-medium text-slate-900 hover:bg-slate-100"
+              className="group inline-flex h-12 items-center gap-2 rounded-lg bg-white px-6 text-base font-medium text-slate-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-100 hover:shadow-lg"
             >
-              Build my report <ArrowRight className="h-4 w-4" />
+              Build my report <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         </section>
