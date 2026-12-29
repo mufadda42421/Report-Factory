@@ -224,7 +224,7 @@ export function BuilderApp() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1500px] px-4 py-5">
+      <main className="mx-auto max-w-[1500px] px-4 pb-24 pt-5 lg:pb-5">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(420px,46%)]">
           <div className={cn("min-w-0", tab === "preview" && "hidden lg:block")}>
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
@@ -293,6 +293,15 @@ export function BuilderApp() {
           </div>
         </div>
       </main>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-slate-200 bg-white/95 px-3 py-2 backdrop-blur print:hidden lg:hidden">
+        <Button variant="outline" className="flex-1" onClick={() => setTab("preview")}>
+          <FileText className="h-4 w-4" /> Preview
+        </Button>
+        <Button className="flex-1" onClick={() => setTab("export")}>
+          <Download className="h-4 w-4" /> Make report
+        </Button>
+      </div>
 
       <PrintRoot report={previewReport ?? report} doc={built ?? buildDocument(emptyReport())} />
     </div>
